@@ -1,0 +1,14 @@
+# One-click Render Blueprint for ConnectHub AI (FastAPI + Gemini 2.5 Flash)
+# Push repo to GitHub → Render Dashboard → New Blueprint Instance → select this file.
+services:
+  - type: web
+    name: connecthub-ai
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: CORS_ORIGINS
+        value: https://connecthub-hub-2026.web.app,http://localhost:8080

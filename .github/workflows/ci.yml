@@ -1,0 +1,51 @@
+name: ConnectHub CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  flutter-tests:
+    name: Flutter Unit & Widget Tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - run: >
+          flutter test
+          test/phase1_web_portfolio_suite_test.dart
+          test/phase2_ai_features_test.dart
+          test/phase3_social_proof_of_work_test.dart
+          test/v2_features_test.dart
+          test/v3_features_test.dart
+          test/v4_features_test.dart
+          test/v5_features_test.dart
+          test/v6_features_test.dart
+          test/v7_features_test.dart
+          test/v8_features_test.dart
+          test/v9_features_test.dart
+          test/v10_features_test.dart
+          test/v11_features_test.dart
+          test/v12_features_test.dart
+          test/master_platform_suite_test.dart
+          test/public_portfolio_test.dart
+
+  python-ai-tests:
+    name: ConnectHub AI (FastAPI) Pytest
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: connecthub-ai
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install -r requirements.txt pytest pytest-asyncio httpx
+      - run: pytest -q
