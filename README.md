@@ -2,22 +2,20 @@
 
 # ConnectHub
 
-**AI-Powered Social Networking & Professional Portfolio Platform**
+**Unified AI-Powered Career, Professional Networking, Portfolio, Hiring, Freelance & Creator Platform**
 
 [![Flutter](https://img.shields.io/badge/Flutter-3.x-02569B?style=for-the-badge&logo=flutter&logoColor=white)](https://flutter.dev)
-[![Dart](https://img.shields.io/badge/Dart-3.x-0175C2?style=for-the-badge&logo=dart&logoColor=white)](https://dart.dev)
+[![Dart](https://img.shields.io/badge/Dart-3.12+-0175C2?style=for-the-badge&logo=dart&logoColor=white)](https://dart.dev)
 [![Firebase](https://img.shields.io/badge/Firebase-Auth%20%7C%20Firestore%20%7C%20Hosting-FFCA28?style=for-the-badge&logo=firebase&logoColor=black)](https://firebase.google.com)
-[![FastAPI](https://img.shields.io/badge/FastAPI-0.115.6-009688?style=for-the-badge&logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com)
+[![FastAPI](https://img.shields.io/badge/FastAPI-Python%203.13-009688?style=for-the-badge&logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com)
 [![Gemini](https://img.shields.io/badge/Google%20Gemini-2.5%20Flash-4285F4?style=for-the-badge&logo=google&logoColor=white)](https://ai.google.dev)
-[![BLoC](https://img.shields.io/badge/State%20Management-BLoC%2FCubit-40C4FF?style=for-the-badge)](https://bloclibrary.dev)
+[![CI](https://img.shields.io/github/actions/workflow/status/M-3la2/Connect-Hub/ci.yml?style=for-the-badge&label=CI%20Tests)](https://github.com/M-3la2/Connect-Hub/actions)
 [![License](https://img.shields.io/badge/License-MIT-22C55E?style=for-the-badge)](LICENSE)
-[![Platform](https://img.shields.io/badge/Platform-Android%20%7C%20iOS%20%7C%20Web%20%7C%20Windows-lightgrey?style=for-the-badge)](https://flutter.dev)
+[![Live App](https://img.shields.io/badge/Live%20Web%20App-connecthub--hub--2026.web.app-D4AF37?style=for-the-badge)](https://connecthub-hub-2026.web.app)
 
 <br/>
 
-> **ConnectHub** is a modern, production-quality cross-platform application that unifies social networking, real-time communication, and AI-powered career tools in a single cohesive experience. Users connect, share, and grow professionally — while AI automates the heavy lifting of portfolio creation, CV analysis, and public website publishing.
-
-<br/>
+> **ConnectHub** gives professionals, developers, designers, freelancers, recruiters, and creators **one trusted identity** to showcase proof of work, publish AI-powered web portfolios, connect with peers and companies, get hired, manage freelance operations, and monetize communities — across **Web (PWA), Android, iOS, macOS, Windows, and Linux**.
 
 </div>
 
@@ -25,694 +23,296 @@
 
 ## 📑 Table of Contents
 
-- [Project Overview](#-project-overview)
+- [Live Deployment & Links](#-live-deployment--links)
 - [Screenshots](#-screenshots)
-- [Key Features](#-key-features)
-- [AI Features](#-ai-features)
-- [Tech Stack](#-tech-stack)
-- [System Architecture](#-system-architecture)
-- [Performance & Optimization](#-performance--optimization)
+- [Complete Feature Inventory (53 Feature Modules)](#-complete-feature-inventory-53-feature-modules)
+- [AI Engine & API Reference (`connecthub-ai`)](#-ai-engine--api-reference-connecthub-ai)
+- [System Architecture & Tech Stack](#-system-architecture--tech-stack)
 - [Project Structure](#-project-structure)
-- [Firebase & Firestore Schema](#-firebase--cloud-firestore-schema)
-- [Installation & Setup](#-installation--local-setup)
-- [Deployment](#-deployment)
-- [Security & Access Control](#-security--access-control)
-- [Why This Project](#-why-this-project)
-- [Skills Demonstrated](#-skills-demonstrated)
-- [Future Roadmap](#-future-roadmap)
+- [Security, Consent, Privacy & Provider Adapters](#-security-consent-privacy--provider-adapters)
+- [Firestore Collections & Server-Side Authorization](#-firestore-collections--server-side-authorization)
+- [Installation & Local Setup](#-installation--local-setup)
+- [Automated Testing & CI (113 Tests)](#-automated-testing--ci-113-tests)
+- [Production Deployment (Firebase + Cloud Run / Render)](#-production-deployment-firebase--cloud-run--render)
+- [Feature Status & Known Limitations](#-feature-status--known-limitations)
 - [License](#-license)
 
 ---
 
-## 🌟 Project Overview
+## 🌐 Live Deployment & Links
 
-ConnectHub bridges the gap between interactive social engagement and professional portfolio presentation across four pillars:
-
-| Pillar | Description |
+| Resource | URL / File |
 | :--- | :--- |
-| **Social Networking** | Share posts with media, comment in threads, like, follow, and receive real-time notifications |
-| **Real-Time Messaging** | Private 1-on-1 chat with read receipts, reply, edit, forward, and delete capabilities |
-| **AI Career Tools** | Upload a PDF CV and let Gemini AI extract and structure your entire professional portfolio in seconds |
-| **Portfolio Publishing** | One-tap website generation that publishes a live, public-facing portfolio to Firebase Hosting |
-
-The AI pipeline enforces a **zero-hallucination policy** — Gemini output is cross-validated against the original CV text. If data cannot be verified, it is rejected rather than fabricated.
-
-> **Live App & Portfolio Hosting:** [https://connecthub-hub-2026.web.app](https://connecthub-hub-2026.web.app)
-> **Live Portfolio URL format:** `https://connecthub-hub-2026.web.app/#/portfolio/{username}`
-
-### 🚀 Master Platform Capabilities (v1–v12 + All 7 Modules)
-
-ConnectHub ships with **70+ integrated tools** organized in a role-adaptive, searchable **Career Hub** (`EN` / `العربية` RTL) and verified by **72 Flutter tests** + **41 Python FastAPI tests**. See [FEATURE_STATUS.md](FEATURE_STATUS.md) for the complete implementation and `Test Mode` vs. `Live` provider adapter matrix.
-
-| Domain | Highlights |
-| :--- | :--- |
-| **1. Networking & Career Social** | Live Audio Rooms & AMAs, Rich Company Pages + Casual Coffee Visits, Collaborative Articles, Metered InMail Credits (with guaranteed-response refund), Weighted Endorsements, Granular Job Flexibility Preferences |
-| **2. Developer & Technical Proof** | GitHub Repo Auto-Import, Client-Isolated Code Sandboxes, Technical Q&A with >180-day Staleness Detection, Coding Contests (K=32 Elo), ML Dataset/Model Cards, CI/Security Audit Badges, Co-Builder Attribution, Daily Engineering Challenge |
-| **3. Design & Creative Portfolios** | 4 Web Portfolio Themes (Titanium, Luxury Dark, Bento Grid, Terminal), Reorderable Multi-Page Builder, Custom Domain CNAME/SSL Setup, Spatial Design Critique Pins, Moodboards, Portfolio A/B Testing, ATS PDF Export, ConnectCard + QR, Builder Heatmap & Newsletter Capture |
-| **4. Freelancing, Ops & Compliance** | Milestone Payments (Stripe Connect Adapter), Auditable SOW/NDA E-Sign Envelopes, Billable Timesheets + Client Approvals, Freelance Invoice/Proposal PDF, Agency Profiles, Hosted Tax Compliance Status (W-8BEN/W-9/VAT), Project Scope Estimator |
-| **5. Hiring, ATS & Startup Recruiting** | Startup Jobs Board, Universal 1-Profile Multi-Startup Apply (per-submission consent), Full Recruiter ATS Pipeline + Scorecards, Accessible Written/Voice Screening, Take-Home Assignments, Structured References, Human-in-the-Loop Integrity Flags, Employee Referrals, Total Comp & Offer Comparator |
-| **6. Creator Economy & Communities** | Paid Membership Tiers, Gated Courses & Cohort Bootcamps, Native Podcast + Valid RSS 2.0 XML Generator, Affiliate Revenue-Share, Anti-Spam Community XP Levels, Digital Storefront, Build-in-Public Milestones, MRR & Traction Leaderboard, 1:1 Mentorship & Impact Minutes |
-| **7. Mobile, Event & AI-Native** | Ask-My-Portfolio AI, ATS Job Matcher, AI Mock Interview Coach, AI Salary & 12-Week Roadmap, AI Cold Outreach, Consent-Gated Voice-to-Portfolio, NFC ConnectCard Payload, Business Card OCR → Private Career CRM, Inline Multi-Language Translation (EN/AR/FR/ES), Smart Notification Digests, Trust & Privacy Center + Fictional Demo Seeder |
-
-### ☁️ Cloud Deployment (`connecthub-ai` + Firebase Hosting)
-
-- **Configuration:** Copy [`.env.example`](.env.example) and [`connecthub-ai/.env.example`](connecthub-ai/.env.example) — never commit real keys.
-- **Render (1-Click):** Use [`connecthub-ai/render.yaml`](connecthub-ai/render.yaml) in Render Blueprints and set `GEMINI_API_KEY`.
-- **Google Cloud Run:** Run `cd connecthub-ai && export GEMINI_API_KEY=... && ./deploy_cloud_run.sh`.
-- **Web Portfolio:** `flutter build web --release --web-resources-cdn --no-tree-shake-icons --dart-define=AI_API_URL=https://your-ai-url && firebase deploy --only hosting`.
+| **Live Web App & Landing Page (PWA)** | [https://connecthub-hub-2026.web.app](https://connecthub-hub-2026.web.app) |
+| **Public Portfolio URL Format** | `https://connecthub-hub-2026.web.app/#/portfolio/{username}` |
+| **Full Authenticated Web Workspace** | `https://connecthub-hub-2026.web.app/#/app` |
+| **Master Feature Status Matrix** | [FEATURE_STATUS.md](FEATURE_STATUS.md) |
+| **Environment Variable Template** | [.env.example](.env.example) & [connecthub-ai/.env.example](connecthub-ai/.env.example) |
+| **GitHub Actions CI** | [.github/workflows/ci.yml](.github/workflows/ci.yml) |
 
 ---
 
 ## 📸 Screenshots
 
-<br/>
-
-<!-- Mobile Screenshots -->
 <div align="center">
   <table>
     <tr>
-      <td align="center" style="padding: 16px;">
-        <p><strong> Social Feed</strong></p>
-        <img src="assets/screenshots/feed.jpg" width="230" alt="Social Feed"/>
+      <td align="center" style="padding: 12px;">
+        <p><strong>Social Feed</strong></p>
+        <img src="assets/screenshots/feed.jpg" width="210" alt="Social Feed"/>
       </td>
-      <td align="center" style="padding: 16px;">
-        <p><strong> AI Chatbot</strong></p>
-        <img src="assets/screenshots/chat-bot.jpg" width="230" alt="AI Chatbot"/>
+      <td align="center" style="padding: 12px;">
+        <p><strong>AI Assistant</strong></p>
+        <img src="assets/screenshots/chat-bot.jpg" width="210" alt="AI Assistant"/>
       </td>
-      <td align="center" style="padding: 16px;">
-        <p><strong> AI CV Analyzer</strong></p>
-        <img src="assets/screenshots/upload-cv.jpg" width="230" alt="AI CV Analyzer"/>
+      <td align="center" style="padding: 12px;">
+        <p><strong>Profile & Portfolio</strong></p>
+        <img src="assets/screenshots/profile.jpg" width="210" alt="Profile"/>
       </td>
     </tr>
     <tr>
-      <td align="center" style="padding: 16px;">
-        <p><strong> Real-time Chat</strong></p>
-        <img src="assets/screenshots/users-chat.jpg" width="230" alt="Real-time Chat"/>
+      <td align="center" style="padding: 12px;">
+        <p><strong>CV Upload to Portfolio</strong></p>
+        <img src="assets/screenshots/upload-cv.jpg" width="210" alt="CV Upload"/>
       </td>
-      <td align="center" style="padding: 16px;">
-        <p><strong> User Profile</strong></p>
-        <img src="assets/screenshots/profile.jpg" width="230" alt="User Profile"/>
-              </td>
-      <td align="center" style="padding: 16px;">
-        <p><strong> Post </strong></p>
-        <img src="assets/screenshots/post.jpg" width="230" alt="post"/>
+      <td align="center" style="padding: 12px;">
+        <p><strong>Real-Time Chat</strong></p>
+        <img src="assets/screenshots/users-chat.jpg" width="210" alt="Real-Time Chat"/>
+      </td>
+      <td align="center" style="padding: 12px;">
+        <p><strong>Public Web Portfolio</strong></p>
+        <img src="assets/screenshots/website.png" width="260" alt="Web Portfolio"/>
       </td>
     </tr>
   </table>
 </div>
 
-<br/>
+---
+
+## 🚀 Complete Feature Inventory (53 Feature Modules)
+
+All capabilities are unified inside a **role-adaptive, searchable Career Hub** (`All`, `Job Seeker`, `Developer`, `Freelancer`, `Recruiter`, `Creator`) with live **English (LTR) ↔ العربية (RTL)** switching and an **All-Star Portfolio Strength Meter (0%–100%)**.
+
+### 0. Shared Platform Foundation
+- **Auth & Profiles (`auth`, `profile`, `settings`, `splash`):** Email/password auth, password reset, onboarding, availability status, timezone badge, 60s video pitch URL, `/now` status card, and creator sponsor URL.
+- **Social Graph & Messaging (`home`, `post`, `follow`, `chat`, `notification`, `search`):** Posts, threaded comments, likes, follows, real-time 1:1 chat (read receipts, replies, edits, forwards), notifications, and talent search.
+- **Landing & Growth Loops (`lib/web_portfolio/pages/connecthub_landing_page.dart`):** Hero handle-claim input (`connecthub.app/<handle>`), guest talent discovery with pre-signup `Saved (N)` shortlist, live trust/responsiveness badges, and a 1-click GitHub README Markdown badge generator.
+- **Trust, Privacy & Demo Center (`trust_center`, `core/adapters`, `core/security`, `core/services`):** Live external provider status (`Live` vs. `Test Mode`), recorded user consents viewer, 1-click **Export My Data (JSON)**, and an idempotent **Fictional Demo Data Seeder**.
+
+### 1. Professional Networking & Career Social
+- **Live Audio Rooms, Industry AMAs & Video Webinars (`social_suite/audio_rooms_view.dart`):** Drop-in voice rooms, host/mod controls, participant presence, replay links, and explicit recording consent dialogs.
+- **Rich Company & Team Pages + Casual Coffee Visits (`social_suite/company_pages_view.dart`):** Headcount bands, culture videos, tech stack, followers, and low-friction "Casual Coffee Visit" requests before formal applications.
+- **Collaborative Articles, Metered InMail Credits & Job Flexibility (`social_suite/inmail_and_flex_view.dart`):** Multi-author community articles, metered outreach credits with configurable guaranteed-response refund windows, weighted skill endorsements, and granular job flexibility preferences (4-day week, flexitime, part-time, mini-jobs, career-changer pathways).
+- **Topic Squads, Weekly 1:1 Smart Match, Anonymous Company Lounge, Tech Events & QR Passes, University Alumni Hub (`squads`, `networking`, `lounge`, `events`, `campus`).**
+
+### 2. Developer, Open-Source & Technical Proof
+- **Developer Proof Studio (`dev_proof`):** Client-isolated code sandboxes (never executed on the main server), Technical Q&A with upvotes & >180-day staleness alerts, auditable **K=32 Elo Coding Contests**, reproducible **ML Dataset & Model Benchmark Cards**, CI/coverage/security badges (with stale/unavailable states), and Multi-Owner Co-Builder attribution.
+- **GitHub Auto-Import (`portfolio/sheets/github_import_sheet.dart`):** Import public repositories with languages, stars, and topics directly into your portfolio.
+- **Weekly Project Launchpad, Paid Open-Source Bounties, Visual Skill Trees, Timed Skill Assessments + Badges, Daily Engineering Challenge, My `/uses` & AI Stack (`launchpad`, `bounties`, `skill_trees`, `assessments`, `challenges`, `uses_stack`).**
+
+### 3. Design & Creative Web Portfolios
+- **4 Public Web Portfolio Themes (`lib/web_portfolio/layouts/`):** **Titanium**, **Luxury Dark**, **Bento Grid**, and **Developer Terminal** + custom hex accent color picker, live availability/timezone pill, Sponsor button, 12-week Builder Activity Heatmap, and inline Newsletter Subscribe capture.
+- **Design Portfolio Studio (`design_studio`):** Reorderable multi-page builder (`Home`, `Case Studies`, `About`, `Contact`), honest Custom Domain CNAME/SSL setup (`pending_dns` until verified), tap-to-place **Spatial Design Critique Pins** with resolve toggles, moodboards, and privacy-safe **Portfolio A/B Testing** with sample-size indicators.
+- **ATS PDF Resume Export, ConnectCard + QR, Portfolio Analytics & Hire Me Inquiries, SEO & OG Preview Studio, Verified Project Testimonials (`portfolio`, `testimonials`).**
+
+### 4. Freelancing, Contracting, Payments & Global Compliance
+- **Freelance Ops & FMS Hub (`freelance_ops`):** Client-funded **Milestone Payments** state machine (Stripe Connect adapter — explicitly not labeled legal escrow in Test Mode), auditable **SOW & Mutual NDA E-Sign** envelopes, **Billable Timesheets** with client approval, Agency/Studio profiles, **Hosted Tax Form** tracking (`W-8BEN`/`W-9`/`VAT` — zero raw TIN/SSN stored), and Company FMS spend governance.
+- **Freelance Invoice & Proposal PDF Generator (`freelance`), Interactive Project Scope & Budget Estimator (`estimator`), Booking Links & Event Scheduler (`scheduling`), Priority DM & Async Review Inbox (`priority_dm`).**
+
+### 5. Hiring, ATS Pipelines & Startup Recruiting
+- **Recruiter ATS Suite (`ats_suite`):** Full-lifecycle candidate pipeline (`Applied` → `Screening` → `Take-Home` → `Interview` → `Offer`), interview scorecards, private notes, **Universal 1-Profile Multi-Startup Apply** (requiring explicit per-startup confirmation + showing salary/equity bands), consent-gated voice screening with accessible written-text alternative, take-home assignments, consented structured references, **Human-in-the-Loop Integrity Flags** (with appeal; never auto-rejects), and privacy-respecting talent pool resurfacing.
+- **Startup Jobs Board (multi-facet filters), Kanban Job Application Tracker, Startup Directory, Recruiter Shortlists, Employee Referral Marketplace, Total Compensation & 4-Year Equity Offer Comparator (`jobs`, `startups`, `recruiter`, `referrals`, `compensation`).**
+
+### 6. Creator Economy, Communities & Monetization
+- **Creator Economy Hub (`creator_economy`):** Configurable Bronze/Silver/Gold paid membership tiers, gated cohort courses with lesson progress, **Native Podcast Publishing + Valid RSS 2.0 XML Generator** with timestamped chapters, affiliate revenue-share calculator, and anti-spam **Community XP Levels**.
+- **Creator Digital Storefront, Tech Blog & Newsletter, Build-in-Public Milestones Feed, MRR & Startup Traction Leaderboard, 1:1 Mentorship Marketplace & Impact Minutes, Public Speaker Kit & CFP Tracker (`storefront`, `articles`, `milestones`, `traction`, `mentorship`, `speaking`).**
+
+### 7. Mobile-Native, Event-Native & AI-Native Workflows
+- **Mobile, Event & AI Studio (`mobile_ai`):** Consent-gated Voice-to-Portfolio onboarding, **NFC Tap-to-Share ConnectCard** NDEF URL payload, **Business Card & Badge OCR Parser** → human review → saves to private Career CRM, **Real-Time Multi-Language Chat Translation** (EN/AR/FR/ES preserving original text), and **Smart Priority Notification Digests** with quiet hours.
+- **Personal Career CRM (`crm`):** Track recruiters, mentors, founders, and hiring managers with 14/30/60/90-day keep-in-touch cadences, overdue alerts, and 1-tap touchpoint logging.
+- **AI Career Suite (`chatbot`, `portfolio_import`, `generate_website`, `portfolio/sheets/`):** Ask-My-Portfolio Q&A, ATS Job Matcher & Cover Letter, AI Mock Interview Coach, AI Salary Negotiation Coach, 12-Week Career Roadmap, and AI Cold Outreach Sequences — all with **grounded local fallbacks** when `connecthub-ai` is offline.
 
 ---
 
-<!-- Portfolio Website Screenshot -->
-<div align="center">
-  <p><strong>🌐 Portfolio Website</strong></p>
-  <img src="assets/screenshots/website.png" width="900" alt="Generated Portfolio Website"/>
-</div>
+## 🤖 AI Engine & API Reference (`connecthub-ai`)
 
----
+Built with **FastAPI**, **Pydantic v2**, **PyMuPDF**, and **Google Gemini 2.5 Flash** (`google-genai`), enforcing strict anti-hallucination validation and human review before publishing.
 
-## 🚀 Key Features
-
-### 🔐 Authentication & Identity
-- Email & password authentication via Firebase Auth with persistent session state
-- Dual account types: **Personal** and **Professional**, selectable at registration
-- Automatic `profileSlug` generation from username for clean portfolio URL routing
-- Full profile customization: headline, bio, about, location, phone, social links, profile image
-- Change email, change password, and cascading full account deletion
-
-### 📰 Social Feed
-- Real-time activity feed sorted by recency with Firestore snapshot listeners
-- Create, edit, and delete posts with optional image attachments via ImgBB CDN
-- Optimistic like/unlike with live counter updates
-- Nested comment threads with timestamps, author avatars, and targeted deletion (author or post owner)
-- `@mention` autocomplete overlay and mention-aware text rendering
-
-### 💬 Real-Time Chat
-- Private 1-on-1 conversations backed by Firestore streaming
-- Per-message actions: reply, edit, forward, delete (soft deletion with `deletedFor` flags)
-- Unread message badges and `seenBy` read receipts
-- Share posts directly into chat conversations
-
-### 🔔 Notifications
-- Real-time notification delivery on follow, post like, and new comment events
-- Actionable notification feed with mark-as-read and direct navigation to source content
-
-### 💼 Professional Portfolio
-- Structured management for **Projects**, **Work Experience**, **Education**, **Certificates**, and **Skills**
-- Per-section visibility toggles (`isVisible`) for granular control over public display
-- Portfolio setup wizard for new users
-- Pinned tab navigation across portfolio sections
-
-### 🌐 Web Portfolio Generator
-- One-tap publishing: aggregates Firestore subcollections into a denormalized `public_portfolios` snapshot
-- Generates a permanent, shareable public URL
-- Responsive luxury dark-theme SPA: hero with typing animation, gold shimmer effects, tilt hover cards, animated counters, and smooth scroll navigation
-- Clean empty states — no fabricated sections when data is missing
-
-### 🔍 Search & Discovery
-- Search users by display name or username
-- Search posts across the network
-- `@mention` suggestion overlay within post composer and comments
-
-### ⚙️ Settings & Account Management
-- Change email and password
-- **Cascading account deletion:** removes user document, all subcollections, posts, comments, conversations, messages, notifications, and public portfolio snapshots — followed by Firebase Auth deletion
-
-### 🎨 UI / UX Polish
-- Adaptive **Dark / Light Mode** with animated theme toggle (no flash on switch)
-- Shimmer skeleton screens for every major list and card type
-- Lottie JSON animations for AI processing states
-- Reusable glass-morphism card and dark glass background components
-- Responsive layouts that adapt across Mobile, Tablet, and Desktop
-
----
-
-## 🤖 AI Features
-
-### AI Chatbot
-An in-app conversational AI companion powered by an **n8n automated webhook workflow**. Accessible from the home screen, it answers career questions, gives advice, and responds to general queries via a clean chat interface.
-
-### AI Caption Generator
-Generates engaging social media captions for posts using AI, reducing the friction of content creation.
-
-### AI CV Analyzer & Portfolio Parser
-The flagship AI feature — a fully automated career tool:
-
-1. **Upload** a PDF CV from the device
-2. **Extract** raw text using PyMuPDF (handles complex multi-column layouts)
-3. **Parse** with Google Gemini 2.5 Flash using a strict structured prompt
-4. **Validate** output against the original CV text (zero-hallucination policy)
-5. **Review** the parsed data interactively before confirming
-6. **Import** directly into Firestore — projects, experience, education, certificates, and skills are all populated automatically
-
-### AI Portfolio Website Generator
-Once the portfolio is populated, a single tap:
-- Compiles all visible profile data and subcollections
-- Writes a denormalized Firestore snapshot to `public_portfolios`
-- Assigns a permanent canonical URL
-- The web SPA (also built in Flutter) reads this snapshot and renders a high-end public portfolio page — instantly live on Firebase Hosting
-
----
-
-## 🛠️ Tech Stack
-
-### Frontend — Flutter Client
-
-| Technology | Version | Purpose |
+| Method | Endpoint | Purpose |
 | :--- | :--- | :--- |
-| **Flutter SDK** | `^3.12.2` | Cross-platform UI (Mobile, Web, Desktop) |
-| **Dart** | `3.x` | Primary programming language |
-| **flutter_bloc** | `^9.1.1` | State management — Cubit & BLoC |
-| **firebase_core** | `^3.13.0` | Firebase SDK initialization |
-| **firebase_auth** | `^5.7.0` | Authentication & session management |
-| **cloud_firestore** | `^5.6.7` | Real-time NoSQL database & streams |
-| **firebase_storage** | latest | Profile image & media storage |
-| **cached_network_image** | `^3.4.1` | Network image caching & memory optimization |
-| **hive / hive_flutter** | latest | Local offline caching |
-| **dio** | `^5.11.1` | HTTP client for AI microservices & CDN APIs |
-| **lottie** | `^3.6.1` | JSON-based UI animations |
-| **google_fonts** | `^8.2.1` | Premium typography (Inter, Poppins) |
-| **shimmer** | latest | Skeleton loading screens |
-| **image_picker** | `^1.1.2` | Camera & gallery photo selection |
-| **file_picker** | `^13.1.0` | PDF file selection for CV upload |
-| **url_launcher** | `^6.3.1` | External links, portfolio URLs, social profiles |
-| **flutter_secure_storage** | `^11.2.0` | Encrypted local key-value storage |
-| **share_plus** | `^13.3.1` | Native share sheet for portfolio URLs |
-| **animated_theme_switcher** | latest | Smooth dark/light theme transitions |
-
-### AI Backend Microservice — Python & FastAPI
-
-| Technology | Version | Purpose |
-| :--- | :--- | :--- |
-| **FastAPI** | `0.115.6` | High-performance async REST API framework |
-| **Uvicorn** | `0.32.1` | ASGI production server |
-| **Google Generative AI** | `0.8.3` | Gemini 2.5 Flash SDK |
-| **Pydantic** | `2.10.4` | Schema validation & type-safe parsing |
-| **PyMuPDF (fitz)** | `1.25.1` | PDF plain text extraction |
-| **Firebase Admin SDK** | `6.6.0` | Server-side Firestore operations |
-| **structlog** | `24.4.0` | Structured JSON logging |
-| **tenacity** | `9.0.0` | Retry policies with exponential backoff |
-| **pytest & pytest-asyncio** | `8.3.4` | Automated test suite |
-| **Docker** | — | Multi-stage production containerization |
-
-### Cloud & Infrastructure
-
-| Service | Purpose |
-| :--- | :--- |
-| **Firebase Authentication** | User identity & session management |
-| **Cloud Firestore** | Real-time NoSQL database |
-| **Firebase Storage** | Profile & post image storage |
-| **Firebase Hosting** | Public web portfolio SPA hosting |
-| **ImgBB CDN** | Post image upload and hosting |
-| **n8n Cloud** | AI chatbot workflow automation |
-| **Google Gemini API** | Large language model for CV parsing |
+| `GET` | `/health` | Service liveness & configuration health check |
+| `POST` | `/portfolio/upload-cv` | Extract structured portfolio JSON from PDF resume (anti-hallucination validated) |
+| `POST` | `/portfolio/generate-website` | Synthesize website copy & layout metadata from verified Firestore portfolio |
+| `POST` | `/ai/portfolio/ask` | Zero-hallucination "Ask My Portfolio" visitor/recruiter Q&A |
+| `POST` | `/ai/ats/analyze` | Score portfolio against a target Job Description + skill-gap coaching |
+| `POST` | `/ai/search/semantic` | Natural-language semantic talent search & ranking |
+| `POST` | `/ai/interview/start` | Generate role-specific mock interview questions grounded in user projects |
+| `POST` | `/ai/interview/evaluate` | Evaluate mock interview answers with rubric score and actionable feedback |
+| `POST` | `/ai/salary/negotiate` | Compensation benchmarking & personalized negotiation scripts |
+| `POST` | `/ai/roadmap/generate` | 12-week milestone career roadmap tailored to target role |
+| `POST` | `/ai/outreach/sequence` | 3-step personalized recruiter/founder cold outreach sequence |
 
 ---
 
-## 🏛️ System Architecture
-
-ConnectHub follows **Feature-First Clean Architecture**, strictly isolating business rules from platform and infrastructure concerns.
-
-### Flutter Clean Architecture
+## 🏗️ System Architecture & Tech Stack
 
 ```mermaid
-graph TD
-    subgraph Presentation ["Presentation Layer"]
-        UI["Widgets / Views / Pages"]
-        BLOC["Bloc / Cubit State Handlers"]
-    end
+flowchart LR
+  User["Web PWA / Android / iOS / Desktop\n(Flutter 3 + BLoC/Cubit)"]
+  Auth["Firebase Auth\n(Email/Password)"]
+  DB["Cloud Firestore\n(RBAC & Tenant Rules)"]
+  Host["Firebase Hosting\n(connecthub-hub-2026.web.app)"]
+  AI["connecthub-ai\n(FastAPI + Gemini 2.5 Flash)"]
+  Adapters["Provider Adapters\n(Stripe, LiveKit, E-Sign, DNS, Tax)"]
 
-    subgraph Domain ["Domain Layer"]
-        UC["Use Cases (Business Rules)"]
-        REPO_INTERFACE["Repository Interfaces"]
-        ENTITY["Domain Entities / Models"]
-    end
-
-    subgraph Data ["Data Layer"]
-        REPO_IMPL["Repository Implementations"]
-        DS_REMOTE["Remote Data Sources (Firestore / Dio)"]
-        DS_LOCAL["Local Data Sources (Hive / SecureStorage)"]
-    end
-
-    subgraph Infrastructure ["External Infrastructure"]
-        FIRESTORE[("Cloud Firestore")]
-        FIREBASE_AUTH["Firebase Authentication"]
-        AI_BACKEND["FastAPI AI Microservice"]
-        IMGBB["ImgBB CDN"]
-        N8N["n8n Chatbot Webhook"]
-    end
-
-    UI --> BLOC
-    BLOC --> UC
-    UC --> REPO_INTERFACE
-    REPO_IMPL -.implements.-> REPO_INTERFACE
-    REPO_IMPL --> DS_REMOTE
-    REPO_IMPL --> DS_LOCAL
-    DS_REMOTE --> FIRESTORE
-    DS_REMOTE --> FIREBASE_AUTH
-    DS_REMOTE --> AI_BACKEND
-    DS_REMOTE --> IMGBB
-    DS_REMOTE --> N8N
+  User --> Auth
+  User --> DB
+  User --> Host
+  User --> AI
+  User --> Adapters
 ```
 
-### AI Engine Backend Architecture
-
-```mermaid
-graph LR
-    CLIENT["Flutter Client"] -->|Upload CV PDF| ROUTER["FastAPI /portfolio"]
-    ROUTER --> SERVICE["PortfolioService"]
-    SERVICE --> PDF["PyMuPDF Text Extractor"]
-    PDF --> PROMPT["Prompt Builder"]
-    PROMPT --> GEMINI["Google Gemini 2.5 Flash"]
-    GEMINI --> VALIDATOR["ValidationService (Zero-Hallucination)"]
-    VALIDATOR --> SCHEMA["Pydantic CVPortfolio Schema"]
-    SCHEMA --> CLIENT
-```
-
-### Public Portfolio Publishing Flow
-
-```mermaid
-sequenceDiagram
-    autonumber
-    actor User
-    participant Flutter as Flutter App
-    participant Cubit as GenerateWebsiteCubit
-    participant DS as PublicPortfolioDataSource
-    participant Firestore as Cloud Firestore
-    participant Web as Web Portfolio SPA
-
-    User->>Flutter: Tap "Generate Website"
-    Flutter->>Cubit: generateWebsite(uid)
-    Cubit->>DS: generateAndPublishPortfolio(uid)
-    DS->>Firestore: Read users/{uid} + subcollections
-    DS->>DS: Compile PublicPortfolioSnapshot
-    DS->>Firestore: Write public_portfolios/{docId}
-    DS->>Firestore: Update users/{uid} (websiteUrl, websiteGenerated)
-    Cubit-->>Flutter: Success (public URL)
-    User->>Web: Open /#/portfolio/{username}
-    Web->>Firestore: Read public_portfolios/{docId}
-    Web-->>User: Render Hero, Projects, Experience, Skills...
-```
+- **Frontend:** Flutter 3.x (`sdk: ^3.12.2`), `flutter_bloc`, `google_fonts`, `pdf`, `printing`, `qr`, `lottie`, `cached_network_image`, `animated_theme_switcher`, `shared_preferences`.
+- **Backend & Cloud:** Firebase Auth, Cloud Firestore (with strict server-side `firestore.rules`), Firebase Hosting, and Python 3.13 FastAPI (`connecthub-ai`).
+- **Accessibility & PWA:** Web semantics auto-enabled on boot (`SemanticsBinding.instance.ensureSemantics()`), responsive mobile/tablet/desktop layouts, and installable PWA manifest ([web/manifest.json](web/manifest.json)).
 
 ---
 
-## ⚡ Performance & Optimization
-
-- **Image Caching** — `CachedNetworkImage` with `BoxFit.cover` and `ClipOval` ensures circular avatars render correctly with zero distortion, pulling from disk/memory cache on repeat visits
-- **Shimmer Skeletons** — Purpose-built shimmer widgets for every major UI surface (post cards, profile headers, chat tiles, comment lists, notification items, project cards) eliminate layout shift and perceived load time
-- **Hive Offline Cache** — Local key-value persistence keeps frequently accessed data available without network round-trips
-- **Efficient Firestore Queries** — Composite indexes, pagination-ready query structures, and snapshot listeners only where real-time updates are needed
-- **Optimistic UI Updates** — Like/unlike and follow/unfollow update the UI immediately before the server confirms, eliminating perceived latency
-- **Reusable Widget Library** — Shared components (`UserAvatar`, `ShimmerBox`, `GlassCard`, `PrimaryButton`, `SectionHeader`) prevent redundant rebuilds and keep the widget tree lean
-- **Lottie Animations** — Lightweight JSON-driven animations replace heavy GIFs for AI processing states
-- **Denormalized Firestore Snapshot** — The public portfolio document is a single read, avoiding the N+1 subcollection reads a naive query would require
-- **Zero-Hallucination Validation** — Server-side validation prevents corrupt or fabricated AI responses from reaching the database
-- **Multi-Stage Docker Build** — The FastAPI AI service uses a multi-stage Dockerfile minimizing final image size for production deployments
-
----
-
-## 📁 Project Structure
+## 📂 Project Structure
 
 ```text
-connecthub/
-├── connecthub-ai/                   # Python FastAPI + Gemini AI Microservice
-│   ├── app/
-│   │   ├── config/                  # Pydantic settings & environment config
-│   │   ├── core/                    # Security, rate limiting, exceptions
-│   │   ├── dependencies/            # FastAPI dependency injection
-│   │   ├── middleware/              # Timing, error handling, audit middleware
-│   │   ├── prompts/                 # Gemini prompt templates
-│   │   ├── routers/                 # Endpoints: /portfolio, /ai, /health
-│   │   ├── schemas/                 # Pydantic request/response schemas
-│   │   ├── services/                # PortfolioService, GeminiService, ValidationService
-│   │   └── utils/                   # Structured logger, text sanitizers
-│   ├── tests/                       # pytest unit & integration test suite
-│   ├── Dockerfile                   # Multi-stage production Docker container
-│   ├── requirements.txt
-│   └── .env.example
-│
-├── lib/                             # Flutter Application Source
-│   ├── main.dart                    # Entry point — Mobile vs. Web router switch
-│   ├── firebase_options.dart        # Platform Firebase configuration
-│   │
-│   ├── core/                        # Shared cross-feature utilities
-│   │   ├── config/                  # AppConfig, PortfolioConfig, canonical URLs
-│   │   ├── errors/                  # Failure types & exception definitions
-│   │   ├── services/                # ImageBBService, AIChatService,
-│   │   │                            # AccountDeletionService, PortfolioSyncService
-│   │   ├── utils/                   # AppTheme, date helpers, mention utilities,
-│   │   │                            # ProfileNavigationHelper
-│   │   └── widgets/                 # Reusable UI component library
-│   │       ├── user_avatar.dart     # ← Shared circular avatar (used everywhere)
-│   │       ├── shimmer_box.dart
-│   │       ├── glass_card.dart
-│   │       ├── primary_button.dart
-│   │       ├── custom_text_field.dart
-│   │       ├── empty_state_widget.dart
-│   │       ├── app_confirm_dialog.dart
-│   │       ├── animated_theme_toggle.dart
-│   │       └── shimmers/            # Per-surface skeleton screens
-│   │
-│   ├── features/                    # Feature-first modular structure
-│   │   ├── auth/                    # Login, register, forgot password, account type
-│   │   ├── chat/                    # 1-to-1 conversations & messages
-│   │   ├── chatbot/                 # AI companion chat interface
-│   │   ├── follow/                  # Follow / unfollow with Cubit
-│   │   ├── generate_website/        # Website generation use case & dialog
-│   │   ├── home/                    # Activity feed & bottom navigation
-│   │   ├── notification/            # Real-time notification feed & badges
-│   │   ├── portfolio/               # Portfolio editor, setup, subcollection cards
-│   │   ├── portfolio_import/        # CV upload, AI review, Firestore import
-│   │   ├── post/                    # Create, edit, delete posts; comments; likes
-│   │   ├── profile/                 # User profiles, edit, followers, following
-│   │   ├── search/                  # Global user & post search, mention overlay
-│   │   ├── settings/                # Email, password, delete account
-│   │   └── splash/                  # Splash screen & session routing
-│   │
-│   └── web_portfolio/               # Standalone Web Portfolio SPA
-│       ├── animations/              # Gold shimmer, typing title, animated counters
-│       ├── data/                    # Web portfolio repository & datasources
-│       ├── domain/                  # LoadPortfolioUseCase
-│       ├── models/                  # PortfolioViewData presentation models
-│       ├── pages/                   # WebPortfolioPage, loading & error views
-│       ├── responsive/              # Breakpoints & responsive layout containers
-│       ├── sections/                # Hero, About, Skills, Experience, Projects,
-│       │                            # Education, Certificates, Contact, Footer
-│       ├── theme/                   # WebColors, WebTheme, WebTextStyles
-│       ├── widgets/                 # GlassCard, SectionEmptyState, TechBadge,
-│       │                            # HeroProfileAvatar, SidebarNav, MobileDrawer
-│       └── portfolio_router.dart    # URL hash routing parser
-│
-├── assets/
-│   ├── img/                         # App icons & brand assets
-│   ├── images/                      # Onboarding & UI images
-│   ├── lottie/                      # loading-ai.json, done.json animations
-│   └── screenshots/                 # README screenshots
-│
-├── test/                            # Flutter unit & widget tests
-├── tool/                            # Admin scripts (seed, clear demo data)
-├── firebase.json                    # Firebase Hosting & Firestore configuration
-├── firestore.rules                  # Production Cloud Firestore security rules
-├── firestore.indexes.json           # Composite index definitions
-└── pubspec.yaml                     # Flutter dependencies & asset declarations
-```
-
-> Each feature under `features/` follows the same internal structure:
-> `data/` (repos, datasources, models) → `domain/` (entities, use cases, interfaces) → `presentation/` (cubits, views, widgets)
-
----
-
-## 🗄️ Firebase & Cloud Firestore Schema
-
-```text
-databases/(default)/documents/
-│
-├── users/{userId}
-│   Fields: uid, name, email, username, profileSlug, headline, bio, about,
-│           location, phone, profileImage, skills, socialLinks, accountType,
-│           websiteGenerated, websiteUrl, followersCount, followingCount, createdAt
-│   │
-│   ├── projects/{projectId}
-│   │       title, description, tags, projectUrl, githubUrl, date, isVisible
-│   ├── experience/{experienceId}
-│   │       title, company, location, startDate, endDate, isCurrent, isVisible
-│   ├── education/{educationId}
-│   │       degree, institution, fieldOfStudy, startDate, endDate, isVisible
-│   ├── certificates/{certificateId}
-│   │       name, organization, issueDate, credentialUrl, isVisible
-│   ├── followers/{followerId}
-│   │       uid, createdAt
-│   ├── following/{followingId}
-│   │       uid, createdAt
-│   └── notifications/{notificationId}
-│           id, senderId, receiverId, type, postId, title, body, isRead, createdAt
-│
-├── posts/{postId}
-│   Fields: id, userId, userName, userImage, content, imageUrl,
-│           likes[], likeCount, commentCount, createdAt
-│   └── comments/{commentId}
-│           id, postId, userId, userName, userImage, content, createdAt
-│
-├── conversations/{conversationId}
-│   Fields: participants[], lastMessage, lastMessageTime, unreadCounts{}
-│   └── messages/{messageId}
-│           senderId, receiverId, content, mediaUrl, seenBy[], deletedFor[], createdAt
-│
-└── public_portfolios/{docId}
-        uid, username, profileSlug, displayName, headline, bio, about, location,
-        profileImage, resumeUrl, skills[], socialLinks{}, projects[], experience[],
-        education[], certificates[], publicPortfolioUrl, isPublic, version,
-        generatedAt, updatedAt
+ConnectHub-main/
+├── .github/workflows/ci.yml      # Automated Flutter (72) + Python (41) CI pipeline
+├── .env.example                  # Root provider configuration template (no secrets)
+├── FEATURE_STATUS.md             # Honest status matrix for every capability
+├── LICENSE                       # MIT License
+├── firestore.rules               # Server-side RBAC, owner & participant isolation
+├── web/                          # PWA manifest, icons & Flutter Web entry
+├── lib/
+│   ├── main.dart                 # Web/Mobile entry, SemanticsBinding & MultiBlocProvider
+│   ├── core/
+│   │   ├── adapters/             # External provider adapters (Test Mode vs Live)
+│   │   ├── config/               # PortfolioConfig (https://connecthub-hub-2026.web.app)
+│   │   ├── localization/         # EN (LTR) / العربية (RTL) controller
+│   │   ├── security/             # Consent records, audit logs & JSON data export
+│   │   └── services/             # Idempotent fictional DemoDataSeederService
+│   ├── web_portfolio/            # Landing Page, PortfolioRouter, 4 Themes & Heatmap
+│   └── features/                 # 53 modular feature packages (career_hub, ats_suite,
+│                                 # social_suite, dev_proof, design_studio, freelance_ops,
+│                                 # creator_economy, mobile_ai, crm, mentorship, etc.)
+├── test/                         # 72 Flutter unit & widget tests (v1–v12 + Master Suite)
+└── connecthub-ai/
+    ├── Dockerfile                # Multi-stage Python 3.13 container ($PORT-ready)
+    ├── render.yaml               # 1-click Render Blueprint
+    ├── deploy_cloud_run.sh       # Google Cloud Run deployment script
+    ├── app/                      # FastAPI routers, services, schemas & prompts
+    └── tests/                    # 41 Pytest automated API & service tests
 ```
 
 ---
 
-## 🤖 AI Engine (FastAPI & Gemini)
+## 🔐 Security, Consent, Privacy & Provider Adapters
 
-The `connecthub-ai/` microservice handles all document processing and generative AI tasks.
-
-### API Endpoints
-
-| Method | Endpoint | Description |
-| :--- | :--- | :--- |
-| `GET` | `/health` | Liveness check — version & service status |
-| `GET` | `/health/ready` | Readiness check — validates Gemini API key |
-| `POST` | `/portfolio/upload-cv` | Accept multipart PDF → extract text → parse with Gemini → validate → return structured JSON |
-| `POST` | `/portfolio/generate-website` | Structure portfolio data strictly for web display with zero fabrication |
-
-### Zero-Hallucination Policy
-
-- **PyMuPDF Sanitizer** — strips null bytes, corrupt sequences, and enforces a 100,000-character text limit
-- **Gemini System Prompt** — explicitly instructs the model to extract only what is visible in the source text
-- **ValidationService** — cross-checks every output field against the original CV; unverified records are rejected or removed before the response is returned
+- **No Fabricated Claims:** External integrations requiring third-party credentials (**Stripe Connect**, **LiveKit / Daily WebRTC**, **Dropbox Sign / DocuSign**, **Custom Domain DNS/SSL**, **Hosted Tax Compliance**, **ConnectHub AI**) are managed through [provider_adapters.dart](lib/core/adapters/provider_adapters.dart) and clearly badged **`Test Mode`** until configured via environment variables.
+- **Explicit Consent & Audit Logs:** Recording rooms, voice-to-portfolio onboarding, and universal multi-startup applications record explicit user consent in `users/{uid}/consent_records` and write append-only events to `audit_logs`.
+- **AI Safety & Human-in-the-Loop:** AI features never fabricate credentials or auto-reject candidates. Integrity flags require human review and support candidate appeal.
+- **Zero Secrets in Git:** `.env`, `connecthub-ai/.env`, `lib/firebase_options.dart`, `google-services.json`, `GoogleService-Info.plist`, and service-account JSONs are strictly `.gitignore`d.
 
 ---
 
-## 💻 Installation & Local Setup
+## 🗄️ Firestore Collections & Server-Side Authorization
+
+[firestore.rules](firestore.rules) enforces authenticated owner, participant, or organization-admin boundaries on every collection, including:
+- **User-scoped private/controlled sub-collections:** `projects`, `experience`, `education`, `certificates`, `endorsements`, `services`, `articles`, `newsletter_subscribers`, `skill_badges`, `tracked_applications`, `skill_tree_progress`, `recruiter_shortlist`, `digital_products`, `daily_challenges`, `project_testimonials`, `booking_event_types`, `booking_requests`, `priority_dms`, `scope_briefs`, `career_crm`, `uses_stack`, `speaker_talks`, `consent_records`, `preferences`, `inmail_credits`, `ml_model_cards`, `portfolio_builder`, `milestones_payments`, `contracts_esign`, `timesheets`, `ats_pipeline`.
+- **Platform & community collections:** `posts`, `conversations`, `public_portfolios`, `launchpad_projects`, `squads`, `job_listings`, `team_finder_posts`, `company_lounge_posts`, `open_bounties`, `tech_events`, `startups`, `referral_offers`, `campus_profiles`, `builder_milestones`, `mentors`, `salary_benchmarks`, `mrr_projects`, `audio_rooms`, `company_pages` (+ `coffee_visits`), `collab_articles`, `tech_qa`, `audit_logs`.
+
+---
+
+## ⚙️ Installation & Local Setup
 
 ### Prerequisites
+- Flutter SDK (`3.x`, Dart `3.12+`)
+- Firebase CLI (`npm i -g firebase-tools`) + FlutterFire CLI
+- Python `3.13` (for `connecthub-ai`)
 
-- [Flutter SDK](https://docs.flutter.dev/get-started/install) ≥ 3.12.2
-- [Dart SDK](https://dart.dev/get-dart) ≥ 3.0
-- [Python](https://www.python.org/downloads/) ≥ 3.10
-- [Firebase CLI](https://firebase.google.com/docs/cli)
-- [Google Gemini API Key](https://aistudio.google.com/)
-
----
-
-### Flutter Client Setup
-
+### 1. Flutter App Setup
 ```bash
-# 1. Clone the repository
-git clone https://github.com/hossamelshafay/ConnectHub.git
-cd ConnectHub
-
-# 2. Install Flutter dependencies
+git clone https://github.com/M-3la2/Connect-Hub.git
+cd Connect-Hub
+cp .env.example .env
 flutter pub get
 
-# 3. Generate/restore Firebase config files locally (excluded from Git):
-#    flutterfire configure
-#    (Generates lib/firebase_options.dart, android/app/google-services.json,
-#     and ios/Runner/GoogleService-Info.plist)
+# Generate your local Firebase config (gitignored):
+flutterfire configure --project=YOUR_FIREBASE_PROJECT_ID --platforms=web,android
 
-# 4. Run the application with required environment variables
-flutter run --dart-define=IMGBB_API_KEY=your_imgbb_api_key --dart-define=AI_CHAT_BASE_URL=your_n8n_instance_url
-flutter run -d chrome --dart-define=IMGBB_API_KEY=your_imgbb_api_key --dart-define=AI_CHAT_BASE_URL=your_n8n_instance_url
+# Run on Web or Mobile:
+flutter run -d chrome
 ```
 
----
-
-### AI Backend Setup
-
+### 2. Python AI Backend Setup (`connecthub-ai`)
 ```bash
-# 1. Navigate to the AI backend
 cd connecthub-ai
-
-# 2. Create and activate a virtual environment
-python -m venv .venv
-# Windows:
-.venv\Scripts\activate
-# Linux / macOS:
+python3 -m venv .venv
 source .venv/bin/activate
-
-# 3. Install dependencies
 pip install -r requirements.txt
-
-# 4. Configure environment variables
 cp .env.example .env
-```
-
-Edit `.env`:
-```ini
-GEMINI_API_KEY=your_gemini_api_key_here
-GEMINI_MODEL=gemini-2.5-flash
-ENVIRONMENT=development
-ALLOWED_ORIGINS=["http://localhost:8000","http://127.0.0.1:8000"]
-```
-
-```bash
-# 5. Start the FastAPI server
-uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
-
-# Swagger docs available at: http://localhost:8000/docs
-
-# 6. Run the test suite
-pytest
+# Add your GEMINI_API_KEY inside .env
+uvicorn app.main:app --reload --port 8000
 ```
 
 ---
 
-## 🚢 Deployment
+## 🧪 Automated Testing & CI (113 Tests)
 
-### Firebase Hosting (Web Portfolio SPA)
+Every push to `main` triggers [.github/workflows/ci.yml](.github/workflows/ci.yml).
 
 ```bash
-# Build the production web bundle
-flutter build web --release --base-href "/"
+# Run all 72 Flutter unit & widget tests:
+flutter test \
+  test/phase1_web_portfolio_suite_test.dart \
+  test/phase2_ai_features_test.dart \
+  test/phase3_social_proof_of_work_test.dart \
+  test/v2_features_test.dart test/v3_features_test.dart test/v4_features_test.dart \
+  test/v5_features_test.dart test/v6_features_test.dart test/v7_features_test.dart \
+  test/v8_features_test.dart test/v9_features_test.dart test/v10_features_test.dart \
+  test/v11_features_test.dart test/v12_features_test.dart \
+  test/master_platform_suite_test.dart test/public_portfolio_test.dart
 
-# Deploy to Firebase Hosting
+# Run all 41 Python FastAPI tests:
+cd connecthub-ai && .venv/bin/pytest -q
+```
+
+---
+
+## ☁️ Production Deployment (Firebase + Cloud Run / Render)
+
+### 1. Deploy Firestore Rules & Flutter Web (Firebase Hosting)
+```bash
+firebase deploy --only firestore:rules
+flutter build web --release --web-resources-cdn --no-tree-shake-icons \
+  --dart-define=AI_API_URL=https://your-connecthub-ai-url
 firebase deploy --only hosting
 ```
 
-### Dockerized AI Backend
-
-```bash
-cd connecthub-ai
-
-# Build the container
-docker build -t connecthub-ai:latest .
-
-# Run the container
-docker run -d -p 8000:8000 --env-file .env --name connecthub-ai-service connecthub-ai:latest
-```
+### 2. Deploy `connecthub-ai`
+- **Option A — Render (1-Click Free Tier):** Open Render Dashboard → *New Blueprint Instance* → select [`connecthub-ai/render.yaml`](connecthub-ai/render.yaml) → set `GEMINI_API_KEY`.
+- **Option B — Google Cloud Run:**
+  ```bash
+  cd connecthub-ai
+  export GEMINI_API_KEY="your-gemini-key"
+  ./deploy_cloud_run.sh connecthub-hub-2026 us-central1
+  ```
 
 ---
 
-## 🛡️ Security & Access Control
+## 📋 Feature Status & Known Limitations
 
-### Firebase Authentication
-All Firestore operations require a valid Firebase Auth session. Client requests are verified server-side via auth tokens.
-
-### Cloud Firestore Rules Summary
-
-| Collection | Access Policy |
-| :--- | :--- |
-| `users/{userId}` | Owner read/write only; counter fields restricted to ±1 increments |
-| `posts/{postId}` | Authenticated read; author delete only |
-| `posts/{postId}/comments/{commentId}` | Comment author or post owner can delete |
-| `conversations/{conversationId}` | Participants only — enforced by `participants` array membership |
-| `public_portfolios/{portfolioId}` | **Public read** for web visitors; write/delete restricted to document owner |
-
----
-
-## 💡 Why This Project
-
-ConnectHub is not a tutorial app or a CRUD demo. It is a **full-stack, production-quality platform** that demonstrates real-world engineering decisions:
-
-- **Real-world architecture** — Feature-first Clean Architecture keeps every feature isolated, testable, and independently scalable
-- **Full-stack ownership** — A Flutter client, a Python FastAPI microservice, and a Firebase cloud backend working together as a cohesive system
-- **AI integration** — Gemini 2.5 Flash is used for genuine document intelligence, not just a chatbot wrapper
-- **Zero-hallucination engineering** — The validation pipeline ensures AI output integrity — a production concern rarely addressed in portfolio projects
-- **Firebase mastery** — Auth, Firestore, Storage, Hosting, and Security Rules are all configured and used correctly together
-- **UX depth** — Shimmer skeletons, Lottie animations, optimistic updates, adaptive theming, and a luxury web portfolio renderer demonstrate attention to user experience at every layer
-- **Scalable design** — The denormalized public portfolio snapshot, Firestore composite indexes, and CDN image hosting reflect architecture decisions that hold under real load
-- **Clean code discipline** — Consistent naming, separation of concerns, reusable widgets, and no business logic in the UI layer
-
----
-
-## 🏆 Skills Demonstrated
-
-| Category | Skills |
-| :--- | :--- |
-| **Mobile Development** | Flutter, Dart, cross-platform (Android / iOS / Web / Windows) |
-| **State Management** | BLoC, Cubit, reactive streams, optimistic UI updates |
-| **Architecture** | Clean Architecture, MVVM, Repository Pattern, Feature-first modular structure |
-| **Backend Development** | Python, FastAPI, async REST APIs, Pydantic schema validation |
-| **AI & LLM Integration** | Google Gemini 2.5 Flash, prompt engineering, zero-hallucination validation |
-| **Firebase** | Authentication, Cloud Firestore, Firebase Storage, Firebase Hosting, Security Rules |
-| **Real-time Systems** | Firestore snapshot listeners, live chat, live notifications |
-| **Database Design** | NoSQL schema design, denormalization strategies, composite indexes |
-| **Performance** | Image caching, lazy loading, shimmer skeletons, Hive offline cache |
-| **API Integration** | Dio HTTP client, ImgBB CDN, n8n webhook automation |
-| **UI/UX Engineering** | Material Design 3, dark/light theming, responsive layouts, Lottie animations |
-| **Testing** | Flutter widget tests, Python pytest, async test patterns |
-| **DevOps** | Docker multi-stage builds, Firebase CLI deployment, CI-ready project structure |
-| **Version Control** | Git, GitHub, feature branching |
-| **Problem Solving** | Debugging layout constraints, AI output validation, cross-platform compatibility |
-
----
-
-## 🔮 Future Roadmap
-
-> Items derived from existing codebase hooks, pending TODOs, and planned architecture phases:
-
-- [ ] **ImgBB Media Cleanup** — Implement hash-based deletion API calls for orphaned images on post/profile deletion
-- [ ] **Phase 2 AI Endpoints:**
-  - AI Resume Reviewer (`POST /ai/resume/review`)
-  - ATS Compatibility Score Analyzer (`POST /ai/ats/analyze`)
-  - Cover Letter Generator (`POST /ai/cover-letter`)
-  - Career Advice Companion (`POST /ai/career/advise`)
-  - GitHub Repository Analyzer & Auto-Importer (`POST /ai/github/import`)
-- [ ] **Push Notifications** — Firebase Cloud Messaging for background notification delivery
-- [ ] **Post Scheduling** — Queue posts for future publishing
-- [ ] **Android Production Signing** — Replace debug keystore with production signing configuration
+- See [FEATURE_STATUS.md](FEATURE_STATUS.md) for the exact per-feature status across all 7 platform modules.
+- Third-party integrations requiring paid accounts or webhooks (Stripe Connect, LiveKit/Daily, Dropbox Sign/DocuSign, Custom Domain DNS/SSL, Hosted Tax Forms) run in clearly labeled **`Test Mode`** until credentials are configured.
+- Demo profiles and seed data created by `DemoDataSeederService` are strictly fictional.
 
 ---
 
 ## 📄 License
 
-This project is licensed under the **MIT License** — see the [LICENSE](LICENSE) file for full details.
-
----
-
-<div align="center">
-
-**Built with ❤️ using Flutter & Firebase**
-
-[![Flutter](https://img.shields.io/badge/Flutter-02569B?style=flat-square&logo=flutter&logoColor=white)](https://flutter.dev)
-[![Firebase](https://img.shields.io/badge/Firebase-FFCA28?style=flat-square&logo=firebase&logoColor=black)](https://firebase.google.com)
-[![Gemini](https://img.shields.io/badge/Gemini_AI-4285F4?style=flat-square&logo=google&logoColor=white)](https://ai.google.dev)
-
-</div>
+This project is licensed under the **MIT License** — see [LICENSE](LICENSE) for details.
