@@ -159,22 +159,24 @@ void main() {
     expect(payloads.keys.contains('company_pages/demo_novacloud'), isTrue);
   });
 
-  testWidgets('ConnectHubLandingPage renders hero handle-claim, guest shortlist, and README badge', (tester) async {
+  testWidgets('ConnectHubLandingPage renders single-player EN/AR hero, pricing, and README badge', (tester) async {
     final md = PortfolioEmbedBadgeBuilder.buildMarkdownBadge('mohamed');
     expect(md.contains('ConnectHub-Verified_Portfolio'), isTrue);
     expect(md.contains('/#/portfolio/mohamed'), isTrue);
 
     await tester.pumpWidget(const MaterialApp(home: ConnectHubLandingPage()));
     expect(find.text('ConnectHub'), findsOneWidget);
-    expect(find.text('Saved (0)'), findsOneWidget);
-    expect(find.text('Claim / Open Handle'), findsOneWidget);
+    expect(find.text('Claim Your Portfolio'), findsOneWidget);
+    expect(find.text('Free Starter'), findsOneWidget);
+    expect(find.text('Job-Hunt Pro'), findsOneWidget);
 
-    // Scroll to and tap a bookmark icon to save a demo builder into guest shortlist
-    final bookmarkBtn = find.byIcon(Icons.bookmark_border).last;
-    await tester.ensureVisible(bookmarkBtn);
+    // Toggle to Arabic RTL
+    await tester.tap(find.text('العربية'));
     await tester.pumpAndSettle();
-    await tester.tap(bookmarkBtn);
+    expect(find.text('احجز رابطك الآن'), findsOneWidget);
+
+    // Reset back to English
+    await tester.tap(find.text('EN'));
     await tester.pumpAndSettle();
-    expect(find.text('Saved (1)'), findsOneWidget);
   });
 }
