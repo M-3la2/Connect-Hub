@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import '../../core/config/portfolio_config.dart';
 import '../../core/localization/app_locale_controller.dart';
+import '../../features/billing/presentation/sheets/pro_checkout_sheet.dart';
 
 /// Pure helper for building shareable GitHub README & HTML portfolio badges.
 class PortfolioEmbedBadgeBuilder {
@@ -46,41 +47,11 @@ class _ConnectHubLandingPageState extends State<ConnectHubLandingPage> {
   }
 
   void _showProPassDialog(bool isAr) {
-    showDialog(
+    showProCheckoutSheet(
       context: context,
-      builder: (ctx) => AlertDialog(
-        backgroundColor: const Color(0xFF14161E),
-        title: Text(
-          isAr ? 'باقة Pro للانطلاق' : 'ConnectHub Pro Launch Pass',
-          style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w800),
-        ),
-        content: Text(
-          isAr
-              ? 'افتح جميع القوالب الأربعة، وإزالة العلامة المائية، ومطابقة الوظائف ATS غير المحدودة، ومدرب المقابلات بالذكاء الاصطناعي مقابل \$7 شهرياً أو \$19 دفعة واحدة. سجّل الدخول لبدء التجربة المجانية.'
-              : 'Unlock all 4 luxury themes, watermark removal, unlimited ATS Job Matcher, AI Mock Interview Coach, and Ask-My-Portfolio AI for \$7/mo or \$19 one-time. Sign in to start free.',
-          style: const TextStyle(color: Color(0xFFA1A7B8), fontSize: 13.5, height: 1.5),
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.of(ctx).pop(),
-            child: Text(isAr ? 'إغلاق' : 'Close'),
-          ),
-          ElevatedButton(
-            style: ElevatedButton.styleFrom(
-              backgroundColor: const Color(0xFFD4AF37),
-              foregroundColor: const Color(0xFF0A0A0F),
-            ),
-            onPressed: () {
-              Navigator.of(ctx).pop();
-              Navigator.of(context).pushNamed('/app');
-            },
-            child: Text(
-              isAr ? 'ابدأ مجاناً الآن' : 'Start Free Now',
-              style: const TextStyle(fontWeight: FontWeight.w800),
-            ),
-          ),
-        ],
-      ),
+      uid: 'guest_preview',
+      email: 'guest@connecthub.dev',
+      fullName: 'ConnectHub Builder',
     );
   }
 
@@ -225,7 +196,7 @@ class _ConnectHubLandingPageState extends State<ConnectHubLandingPage> {
                                       onChanged: (_) => setState(() {}),
                                       style: const TextStyle(color: Colors.white, fontSize: 14),
                                       decoration: InputDecoration(
-                                        prefixText: 'connecthub.app/ ',
+                                        prefixText: '${PortfolioConfig.displayHost}/ ',
                                         prefixStyle: const TextStyle(color: Color(0xFF8B92A5), fontSize: 13),
                                         hintText: isAr ? 'اسم-المستخدم' : 'your-handle',
                                         hintStyle: const TextStyle(color: Color(0xFF6B7280)),
@@ -324,8 +295,8 @@ class _ConnectHubLandingPageState extends State<ConnectHubLandingPage> {
                             ),
                             _pricingCard(
                               title: isAr ? 'باقة Pro للتوظيف' : 'Job-Hunt Pro',
-                              price: '\$7/mo  ·  \$19 once',
-                              subtitle: isAr ? 'كل ما تحتاجه للحصول على الوظيفة' : 'Everything to land interviews faster',
+                              price: isAr ? '199 ج.م/شهر · 499 ج.م مرة واحدة' : '\$7/mo  ·  \$19 once (or 499 EGP)',
+                              subtitle: isAr ? 'الدفع عبر فوري / Paymob أو Stripe' : 'Stripe (USD) or Paymob / Fawry (Egypt EGP)',
                               features: isAr
                                   ? const [
                                       'جميع القوالب الأربعة + إزالة العلامة المائية',

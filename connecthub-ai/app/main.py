@@ -39,7 +39,7 @@ from app.core.firebase import initialize_firebase
 from app.core.logging import configure_logging, get_logger
 from app.dependencies.services import get_gemini_service
 from app.middleware.request_logging import RequestLoggingMiddleware
-from app.routers import ai, health, portfolio
+from app.routers import ai, billing, health, portfolio
 
 # ── Bootstrap logging before anything else ───────────────────────────────────
 configure_logging(debug=settings.debug)
@@ -154,6 +154,7 @@ def create_app() -> FastAPI:
     app.include_router(health.router)           # GET /health
     app.include_router(ai.router)               # /ai/*  (Phase 2)
     app.include_router(portfolio.router)        # /portfolio/*  (Phase 2)
+    app.include_router(billing.router)          # /billing/* (Stripe + Paymob/Fawry)
 
     return app
 

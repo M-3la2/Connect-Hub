@@ -100,6 +100,21 @@ class Settings(BaseSettings):
         description="Comma-separated list of allowed CORS origins",
     )
 
+    # ── Public Custom Domain & Billing Gateways (Stripe Global + Paymob Egypt) ─
+    public_app_url: str = Field(
+        default="https://connecthub-hub-2026.web.app",
+        description="Public frontend URL (e.g. https://connecthub.dev)",
+    )
+    stripe_secret_key: str = Field(default="", description="Stripe Secret Key (sk_live_... or sk_test_...)")
+    stripe_webhook_secret: str = Field(default="", description="Stripe Webhook Signing Secret (whsec_...)")
+    paymob_secret_key: str = Field(default="", description="Paymob Egypt Secret Key (egy_sk_...)")
+    paymob_public_key: str = Field(default="", description="Paymob Egypt Public Key (egy_pk_...)")
+    paymob_integration_ids: str = Field(
+        default="",
+        description="Comma-separated Paymob Integration IDs (Card, Meeza, Mobile Wallet, Fawry)",
+    )
+    paymob_hmac_secret: str = Field(default="", description="Paymob HMAC-SHA512 webhook secret")
+
     # ── Derived helpers ───────────────────────────────────────────────────────
     @property
     def max_upload_size_bytes(self) -> int:

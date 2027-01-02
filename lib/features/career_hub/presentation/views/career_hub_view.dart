@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:connecthub/core/localization/app_locale_controller.dart';
 import 'package:connecthub/core/utils/app_theme.dart';
+import 'package:connecthub/features/billing/presentation/sheets/pro_checkout_sheet.dart';
 import 'package:connecthub/features/portfolio/presentation/widgets/portfolio_theme.dart';
 import 'package:connecthub/features/portfolio/presentation/widgets/sheets/ats_matcher_sheet.dart';
 import 'package:connecthub/features/portfolio/presentation/widgets/sheets/career_growth_hub_sheet.dart';
@@ -214,14 +215,21 @@ class CareerHubView extends StatelessWidget {
             style: TextStyle(color: kPortfolioTextSecondary, fontSize: 12.5),
           ),
           const SizedBox(height: 10),
-          OutlinedButton.icon(
-            onPressed: () => Navigator.of(context).push(
-              MaterialPageRoute(builder: (_) => TrustPrivacyCenterView(user: user)),
+          ElevatedButton.icon(
+            style: ElevatedButton.styleFrom(
+              backgroundColor: kPortfolioAccent,
+              foregroundColor: Colors.black,
             ),
-            icon: Icon(Icons.star_outline, size: 17, color: kPortfolioAccent),
+            onPressed: () => showProCheckoutSheet(
+              context: context,
+              uid: user.uid,
+              email: user.email,
+              fullName: user.name,
+            ),
+            icon: const Icon(Icons.lock_open, size: 17),
             label: Text(
-              isAr ? 'حالة الاشتراك والخصوصية' : 'Billing Status & Data Export',
-              style: TextStyle(color: kPortfolioAccent, fontWeight: FontWeight.w700),
+              isAr ? 'اشترك الآن (Paymob / فوري / Stripe)' : 'Upgrade (Stripe USD / Paymob EGP)',
+              style: const TextStyle(fontWeight: FontWeight.w800),
             ),
           ),
         ],
