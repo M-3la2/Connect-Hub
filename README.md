@@ -1,126 +1,171 @@
 <div align="center">
 
+<img src="assets/img/logo.png" alt="ConnectHub Logo" width="110" />
+
 # ConnectHub
 
-**Turn Your CV into a Live Bilingual Portfolio Website in 60 Seconds + AI Job-Hunt Coach (EN / العربية)**
+**Turn Your CV into a Live Bilingual Portfolio Website in 60 Seconds — Powered by Zero-Hallucination AI (EN / العربية)**
 
-[![Flutter](https://img.shields.io/badge/Flutter-3.x-02569B?style=for-the-badge&logo=flutter&logoColor=white)](https://flutter.dev)
-[![Firebase](https://img.shields.io/badge/Firebase-Auth%20%7C%20Firestore%20%7C%20Hosting-FFCA28?style=for-the-badge&logo=firebase&logoColor=black)](https://firebase.google.com)
-[![FastAPI](https://img.shields.io/badge/FastAPI-Python%203.13-009688?style=for-the-badge&logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com)
-[![Gemini](https://img.shields.io/badge/Google%20Gemini-2.5%20Flash-4285F4?style=for-the-badge&logo=google&logoColor=white)](https://ai.google.dev)
-[![CI](https://img.shields.io/github/actions/workflow/status/M-3la2/Connect-Hub/ci.yml?style=for-the-badge&label=CI%20Tests)](https://github.com/M-3la2/Connect-Hub/actions)
+[![GitHub Stars](https://img.shields.io/github/stars/M-3la2/Connect-Hub?style=for-the-badge&logo=github&color=D4AF37)](https://github.com/M-3la2/Connect-Hub/stargazers)
+[![GitHub Forks](https://img.shields.io/github/forks/M-3la2/Connect-Hub?style=for-the-badge&logo=github&color=10B981)](https://github.com/M-3la2/Connect-Hub/network/members)
+[![GitHub Issues](https://img.shields.io/github/issues/M-3la2/Connect-Hub?style=for-the-badge&logo=github&color=F59E0B)](https://github.com/M-3la2/Connect-Hub/issues)
+[![CI Status](https://img.shields.io/github/actions/workflow/status/M-3la2/Connect-Hub/ci.yml?style=for-the-badge&logo=githubactions&label=CI%20%28113%20Tests%29)](https://github.com/M-3la2/Connect-Hub/actions)
 [![License](https://img.shields.io/badge/License-MIT-22C55E?style=for-the-badge)](LICENSE)
-[![Live App](https://img.shields.io/badge/Live%20Web%20App-connecthub--hub--2026.web.app-D4AF37?style=for-the-badge)](https://connecthub-hub-2026.web.app)
+[![Live Demo](https://img.shields.io/badge/Live%20PWA-connecthub--hub--2026.web.app-D4AF37?style=for-the-badge&logo=firebase&logoColor=black)](https://connecthub-hub-2026.web.app)
 
-<br/>
+<br />
 
-> **ConnectHub** is a focused, single-player career tool built for students, fresh grads, and engineers (EN & Arabic RTL). Upload your PDF CV, get a live portfolio website in 60 seconds with 4 luxury themes, and ace job applications with zero-hallucination AI ATS matching and mock interviews — **no cold-start network required**.
+[✨ Features](#-core-features) •
+[📸 Visual Preview](#-visual-preview--demo) •
+[🏗️ Architecture & Tech Stack](#️-tech-stack--architecture) •
+[🚀 Getting Started](#-getting-started) •
+[📂 Project Structure](#-project-structure) •
+[🔌 API Reference](#-api-reference-connecthub-ai) •
+[🗺️ Roadmap](#️-roadmap)
 
 </div>
 
 ---
 
-## 🌐 Live Links
+## 🎯 Why ConnectHub?
 
-| Resource | Link |
-| :--- | :--- |
-| **Live Web App (PWA)** | [https://connecthub-hub-2026.web.app](https://connecthub-hub-2026.web.app) |
-| **Public Portfolio URL Format** | `https://connecthub-hub-2026.web.app/#/portfolio/{username}` |
-| **Full 53-Module Marketplace Archive** | [`archive/full-platform` branch](https://github.com/M-3la2/Connect-Hub/tree/archive/full-platform) |
-| **GitHub Actions CI** | [.github/workflows/ci.yml](.github/workflows/ci.yml) |
+Students, fresh graduates, and software engineers spend hours wrestling with portfolio templates, ATS rejections, and generic interview prep. **ConnectHub** solves this as a **focused, single-player career studio** with native **English (LTR) & Arabic (RTL)** support: upload your PDF resume once, publish a live luxury portfolio URL in under 60 seconds, and practice against real job descriptions with grounded Gemini 2.5 Flash AI — with zero cold-start network required.
+
+> **Looking for the full 53-module social/marketplace archive?** Every networking, ATS, freelance, and creator module is preserved intact on the [`archive/full-platform`](https://github.com/M-3la2/Connect-Hub/tree/archive/full-platform) branch.
 
 ---
 
-## ✨ What's Included (8 Core Single-Player Tools)
+## 📸 Visual Preview & Demo
 
-### 🎨 Portfolio Studio
-1. **CV-to-Portfolio AI Extractor:** Upload a PDF CV → zero-hallucination Gemini 2.5 Flash extracts projects, skills, experience, education, and certificates cleanly.
-2. **4 Luxury Web Portfolio Themes:** Switch anytime between **Titanium**, **Luxury Dark**, **Bento Grid**, and **Developer Terminal** with custom hex accent colors, a 12-week Builder Activity Heatmap, and newsletter capture.
-3. **ATS-Optimized PDF Resume Export:** Export a clean, ATS-parseable PDF resume directly from your profile.
-4. **ConnectCard + QR & GitHub README Badge:** Shareable digital business card with QR code + 1-click Markdown badge for GitHub READMEs.
-5. **GitHub Repo Auto-Import & Analytics:** Import public GitHub repos with stars/topics and track portfolio views + Hire Me inquiries.
+<div align="center">
 
-### 🤖 AI Job-Hunt Pro
-6. **ATS Job Matcher & Skill-Gap Coach:** Paste any job description to get an explainable match score, missing skills, and tailored cover letter — without fabricating experience.
-7. **AI Mock Interview Coach:** Role-specific interview questions grounded strictly in your real projects, with rubric scoring and actionable feedback.
-8. **Salary Negotiation Coach & 12-Week Roadmap:** Market compensation scripts, 12-week milestone study plan, and **Ask-My-Portfolio AI** for visiting recruiters.
+| Live Public Web Portfolio |
+| :---: |
+| <img src="assets/screenshots/website.png" alt="ConnectHub Live Web Portfolio" width="760" /> |
+| **Live URL:** [https://connecthub-hub-2026.web.app](https://connecthub-hub-2026.web.app) · **Portfolio Format:** `/#/portfolio/{username}` |
 
----
+</div>
 
-## 💳 Simple Pricing Model
+<details>
+<summary><strong>📱 View Mobile App Screens (CV Upload, AI Career Coach, Profile & Feed)</strong></summary>
 
-| Tier | Price | Includes |
-| :--- | :--- | :--- |
-| **Free Starter** | **\$0** | Live portfolio website (1 theme), PDF CV auto-extraction (EN/AR), ConnectCard + QR, 2 ATS scans/month |
-| **Job-Hunt Pro** | **\$7/mo** or **\$19 one-time** | All 4 themes + custom accent + no watermark, unlimited ATS PDF exports, unlimited ATS Job Matcher & AI Mock Interviews, Ask-My-Portfolio AI, Salary & 12-Week Roadmap |
-
-*(Billing & third-party adapters are transparently tracked in [FEATURE_STATUS.md](FEATURE_STATUS.md) and clearly badged `Test Mode` until Stripe keys are configured.)*
-
----
-
-## 📸 Screenshots
+<br />
 
 <div align="center">
   <table>
     <tr>
       <td align="center" style="padding: 12px;">
-        <p><strong>CV Upload to Portfolio</strong></p>
-        <img src="assets/screenshots/upload-cv.jpg" width="210" alt="CV Upload"/>
+        <strong>PDF CV → Portfolio</strong><br /><br />
+        <img src="assets/screenshots/upload-cv.jpg" width="200" alt="CV Upload" />
       </td>
       <td align="center" style="padding: 12px;">
-        <p><strong>AI Career Coach</strong></p>
-        <img src="assets/screenshots/chat-bot.jpg" width="210" alt="AI Coach"/>
+        <strong>AI Career Coach</strong><br /><br />
+        <img src="assets/screenshots/chat-bot.jpg" width="200" alt="AI Career Coach" />
       </td>
       <td align="center" style="padding: 12px;">
-        <p><strong>Public Web Portfolio</strong></p>
-        <img src="assets/screenshots/website.png" width="260" alt="Web Portfolio"/>
+        <strong>Profile Studio</strong><br /><br />
+        <img src="assets/screenshots/profile.jpg" width="200" alt="Profile Studio" />
+      </td>
+      <td align="center" style="padding: 12px;">
+        <strong>Social & Messaging</strong><br /><br />
+        <img src="assets/screenshots/users-chat.jpg" width="200" alt="Messaging" />
       </td>
     </tr>
   </table>
 </div>
 
----
-
-## 🤖 AI Engine Endpoints (`connecthub-ai`)
-
-Built with **FastAPI**, **Python 3.13**, **PyMuPDF**, and **Google Gemini 2.5 Flash** (`google-genai`), with grounded local fallbacks when offline:
-
-| Method | Endpoint | Purpose |
-| :--- | :--- | :--- |
-| `GET` | `/health` | Service liveness check |
-| `POST` | `/portfolio/upload-cv` | Zero-hallucination PDF CV → structured portfolio JSON |
-| `POST` | `/portfolio/generate-website` | Synthesize live web portfolio metadata |
-| `POST` | `/ai/portfolio/ask` | Grounded "Ask My Portfolio" visitor/recruiter Q&A |
-| `POST` | `/ai/ats/analyze` | Job Description ATS score + skill-gap coaching |
-| `POST` | `/ai/interview/start` & `/ai/interview/evaluate` | Project-grounded mock interviews & rubric scoring |
-| `POST` | `/ai/salary/negotiate` & `/ai/roadmap/generate` | Salary scripts & 12-week career roadmap |
+</details>
 
 ---
 
-## ⚙️ Local Setup & Testing (113 Automated Tests)
+## ✨ Core Features
 
-### 1. Flutter App (Web / Android / iOS)
+### 🎨 Portfolio Studio (Single-Player Core)
+- **⚡ 60-Second PDF CV → Live Website:** Upload any PDF resume and let Gemini 2.5 Flash extract projects, skills, experience, education, and certificates with strict **zero-hallucination validation** against the source text.
+- **🎭 4 Luxury Web Themes + Custom Accent:** Instantly switch between **Titanium**, **Luxury Dark**, **Bento Grid**, and **Developer Terminal**, complete with a 12-week Builder Activity Heatmap and inline Newsletter Subscribe capture.
+- **📄 ATS-Ready PDF Resume & QR ConnectCard:** Export clean, machine-parseable PDF resumes, shareable QR business cards, and 1-click GitHub README Markdown badges.
+- **🐙 GitHub Auto-Import & Visitor Analytics:** Pull public repositories with stars/languages directly into your portfolio and track live views, project clicks, and Hire Me inquiries.
+
+### 🤖 AI Job-Hunt Pro (EN / العربية)
+- **🎯 ATS Job Description Matcher:** Score your verified portfolio against any job posting, pinpoint missing keywords, and draft tailored cover letters without fabricating credentials.
+- **🎙️ AI Mock Interview Coach:** Practice role-specific technical and behavioral questions grounded directly in your real projects, with rubric scoring and actionable feedback.
+- **💬 Ask-My-Portfolio AI:** Embedded recruiter Q&A widget on your public portfolio that answers visitor questions strictly from your verified Firestore snapshot.
+- **📈 Salary Coach & 12-Week Career Roadmap:** Market compensation scripts and personalized milestone plans, backed by grounded local fallbacks when offline.
+
+### 🔐 Security, Privacy & Developer Experience
+- **🛡️ Server-Side Firestore RBAC:** Strict owner/participant rules in `firestore.rules` with zero secrets in Git.
+- **🌍 Native Bilingual EN (LTR) & العربية (RTL):** Instant language & direction switching across the landing page and Career Studio.
+- **🧪 Honest Provider Adapters & 113 Automated Tests:** External integrations (Stripe, LiveKit, E-Sign, DNS) display explicit `Test Mode` vs. `Live` status, backed by **72 Flutter tests** + **41 Python `pytest` tests** in GitHub Actions CI.
+
+---
+
+## 🏗️ Tech Stack & Architecture
+
+### Tech Stack
+
+| Layer | Technologies |
+| :--- | :--- |
+| **Frontend (Web PWA, Mobile, Desktop)** | ![Flutter](https://img.shields.io/badge/Flutter-3.x-02569B?style=flat-square&logo=flutter&logoColor=white) ![Dart](https://img.shields.io/badge/Dart-3.12+-0175C2?style=flat-square&logo=dart&logoColor=white) ![BLoC](https://img.shields.io/badge/BLoC%2FCubit-9.1-40C4FF?style=flat-square) |
+| **AI Backend** | ![Python](https://img.shields.io/badge/Python-3.13-3776AB?style=flat-square&logo=python&logoColor=white) ![FastAPI](https://img.shields.io/badge/FastAPI-0.115-009688?style=flat-square&logo=fastapi&logoColor=white) ![Gemini](https://img.shields.io/badge/Gemini-2.5%20Flash-4285F4?style=flat-square&logo=google&logoColor=white) |
+| **Database, Auth & Hosting** | ![Firebase](https://img.shields.io/badge/Firebase-Auth%20%7C%20Firestore%20%7C%20Hosting-FFCA28?style=flat-square&logo=firebase&logoColor=black) |
+| **DevOps & Quality** | ![Docker](https://img.shields.io/badge/Docker-Multi--Stage-2496ED?style=flat-square&logo=docker&logoColor=white) ![GitHub Actions](https://img.shields.io/badge/GitHub%20Actions-CI-2088FF?style=flat-square&logo=githubactions&logoColor=white) ![Pytest](https://img.shields.io/badge/Pytest-41%20Tests-0A9EDC?style=flat-square&logo=pytest&logoColor=white) |
+
+### System Architecture
+
+```mermaid
+flowchart LR
+    Client["Flutter Client\n(Web PWA / Android / iOS / Desktop)"]
+    Auth["Firebase Auth\n(Email & Password)"]
+    DB[("Cloud Firestore\n(Server-Side RBAC Rules)")]
+    Hosting["Firebase Hosting\n(connecthub-hub-2026.web.app)"]
+    API["connecthub-ai\n(FastAPI + PyMuPDF)"]
+    Gemini["Google Gemini 2.5 Flash\n(Zero-Hallucination Pipeline)"]
+
+    Client --> Auth
+    Client --> DB
+    Client --> Hosting
+    Client --> API
+    API --> Gemini
+    API --> DB
+```
+
+---
+
+## 🚀 Getting Started
+
+### Prerequisites
+- [Flutter SDK](https://docs.flutter.dev/get-started/install) (`3.x` / Dart `3.12+`)
+- [Firebase CLI](https://firebase.google.com/docs/cli) & [FlutterFire CLI](https://firebase.flutter.dev/docs/cli/)
+- [Python 3.13+](https://www.python.org/downloads/) (for `connecthub-ai`)
+- [Google Gemini API Key](https://aistudio.google.com/apikey)
+
+### 1. Clone & Configure Flutter App
 ```bash
 git clone https://github.com/M-3la2/Connect-Hub.git
 cd Connect-Hub
 cp .env.example .env
 flutter pub get
+
+# Generate your local gitignored Firebase options:
 flutterfire configure --project=YOUR_FIREBASE_PROJECT_ID --platforms=web,android
+
+# Launch locally on Chrome:
 flutter run -d chrome
 ```
 
-### 2. Python AI Backend (`connecthub-ai`)
+### 2. Run the FastAPI AI Engine (`connecthub-ai`)
 ```bash
 cd connecthub-ai
-python3 -m venv .venv && source .venv/bin/activate
+python3 -m venv .venv
+source .venv/bin/activate
 pip install -r requirements.txt
-cp .env.example .env   # set GEMINI_API_KEY
+cp .env.example .env   # Add your GEMINI_API_KEY
 uvicorn app.main:app --reload --port 8000
 ```
 
-### 3. Run All Tests
+### 3. Run the Full Test Suite (113 Tests)
 ```bash
-# 72 Flutter unit & widget tests:
+# Flutter unit & widget tests (72 tests):
 flutter test test/phase1_web_portfolio_suite_test.dart test/phase2_ai_features_test.dart \
   test/phase3_social_proof_of_work_test.dart test/v2_features_test.dart test/v3_features_test.dart \
   test/v4_features_test.dart test/v5_features_test.dart test/v6_features_test.dart \
@@ -128,26 +173,102 @@ flutter test test/phase1_web_portfolio_suite_test.dart test/phase2_ai_features_t
   test/v10_features_test.dart test/v11_features_test.dart test/v12_features_test.dart \
   test/master_platform_suite_test.dart test/public_portfolio_test.dart
 
-# 41 Python FastAPI tests:
+# Python FastAPI tests (41 tests):
 cd connecthub-ai && .venv/bin/pytest -q
+```
+
+### Environment Variables
+
+| Variable | Description | Default | Required |
+| :--- | :--- | :--- | :---: |
+| `AI_API_URL` | Base URL for `connecthub-ai` (passed via `--dart-define`) | `http://127.0.0.1:8000` | Optional *(fallbacks active)* |
+| `GEMINI_API_KEY` | Google Gemini API key for `connecthub-ai` | — | **Yes** *(for live AI)* |
+| `CORS_ORIGINS` | Allowed frontend origins for FastAPI CORS | `https://connecthub-hub-2026.web.app` | Optional |
+| `STRIPE_PUBLISHABLE_KEY` | Stripe Connect publishable key (switches Payments out of Test Mode) | — | Optional |
+| `PORT` | Container port injected by Cloud Run / Render / Railway | `8000` | Optional |
+
+---
+
+## 📂 Project Structure
+
+```text
+Connect-Hub/
+├── .github/workflows/ci.yml         # Automated CI: 72 Flutter + 41 Python tests
+├── .env.example                     # Root provider configuration template
+├── FEATURE_STATUS.md                # Implementation & Test Mode transparency matrix
+├── firestore.rules                  # Server-side RBAC & tenant isolation rules
+├── web/                             # Installable PWA manifest, icons & web entry
+├── lib/
+│   ├── main.dart                    # App entry, Web SemanticsBinding & BLoC providers
+│   ├── core/
+│   │   ├── adapters/                # External provider adapters (Live vs Test Mode)
+│   │   ├── config/                  # Hosted portfolio base URL configuration
+│   │   ├── localization/            # EN (LTR) / العربية (RTL) controller
+│   │   ├── security/                # Consent records, audit logs & JSON export
+│   │   └── services/                # Idempotent fictional demo data seeder
+│   ├── web_portfolio/               # Single-player Landing Page, Router & 4 Themes
+│   └── features/
+│       ├── career_hub/              # Streamlined 8-tool Portfolio & AI Studio
+│       ├── portfolio/               # Themes, ATS PDF, QR ConnectCard, Analytics & AI sheets
+│       ├── portfolio_import/        # PDF CV upload & zero-hallucination import
+│       ├── auth/ & profile/         # Firebase Auth & user profile management
+│       └── trust_center/            # Provider statuses, consents & JSON data export
+├── test/                            # 72 Flutter unit & widget tests
+└── connecthub-ai/
+    ├── Dockerfile                   # Multi-stage Python 3.13 container ($PORT-ready)
+    ├── render.yaml                  # 1-click Render Free Tier Blueprint
+    ├── deploy_cloud_run.sh          # Google Cloud Run deployment script
+    ├── app/                         # FastAPI routers, services, prompts & schemas
+    └── tests/                       # 41 Pytest API & service tests
 ```
 
 ---
 
-## ☁️ Production Deployment
+## 🔌 API Reference (`connecthub-ai`)
 
-- **Firebase Hosting & Rules:**
-  ```bash
-  firebase deploy --only firestore:rules
-  flutter build web --release --web-resources-cdn --no-tree-shake-icons \
-    --dart-define=AI_API_URL=https://your-connecthub-ai-url
-  firebase deploy --only hosting
-  ```
-- **Render (1-Click Free Tier):** Use [`connecthub-ai/render.yaml`](connecthub-ai/render.yaml) and set `GEMINI_API_KEY`.
-- **Google Cloud Run:** Run `cd connecthub-ai && export GEMINI_API_KEY=... && ./deploy_cloud_run.sh`.
+| Method | Endpoint | Description |
+| :---: | :--- | :--- |
+| `GET` | `/health` | Liveness and service configuration health check |
+| `POST` | `/portfolio/upload-cv` | Extract structured, verified portfolio JSON from an uploaded PDF resume |
+| `POST` | `/portfolio/generate-website` | Generate public portfolio copy & theme metadata from Firestore data |
+| `POST` | `/ai/portfolio/ask` | Grounded "Ask My Portfolio" visitor/recruiter Q&A |
+| `POST` | `/ai/ats/analyze` | Score portfolio against a target Job Description + skill-gap coaching |
+| `POST` | `/ai/search/semantic` | Natural-language semantic talent search & ranking |
+| `POST` | `/ai/interview/start` | Generate project-grounded mock interview questions |
+| `POST` | `/ai/interview/evaluate` | Score candidate interview answers with structured feedback |
+| `POST` | `/ai/salary/negotiate` | Market compensation benchmark & negotiation script |
+| `POST` | `/ai/roadmap/generate` | 12-week milestone career roadmap tailored to target role |
+| `POST` | `/ai/outreach/sequence` | 3-step personalized recruiter/founder cold outreach sequence |
 
 ---
 
-## 📄 License
+## 🗺️ Roadmap
 
-MIT License — see [LICENSE](LICENSE).
+- [x] Zero-hallucination PDF CV → Portfolio extractor (`connecthub-ai` + Gemini 2.5 Flash)
+- [x] 4 Luxury Web Portfolio themes (Titanium, Luxury Dark, Bento Grid, Terminal) + ATS PDF + QR ConnectCard
+- [x] Bilingual **English (LTR) & العربية (RTL)** Landing Page & 8-tool Career Studio
+- [x] AI ATS Job Matcher, Mock Interview Coach, Salary Coach & 12-Week Roadmap
+- [x] Automated GitHub Actions CI (113 passing tests) + Firebase Hosting PWA + Cloud Run / Render configs
+- [ ] Live Stripe Checkout webhook activation for **Job-Hunt Pro** (\$7/mo · \$19 one-time)
+- [ ] One-click custom domain (`yourname.com`) DNS & SSL provisioning
+- [ ] Signed Android Play Store & iOS TestFlight mobile releases
+
+---
+
+## 🤝 Contributing & License
+
+Contributions, bug reports, and feature ideas are welcome!
+1. Fork the repository and create a feature branch (`git checkout -b feat/amazing-feature`).
+2. Run the Flutter and Python test suites to ensure all **113 tests** pass.
+3. Open a Pull Request with a clear summary of your changes.
+
+Distributed under the **MIT License**. See [LICENSE](LICENSE) for full details.
+
+---
+
+## 👤 Author & Contact
+
+**Mohamed Alaaeldin**
+- GitHub: [@M-3la2](https://github.com/M-3la2)
+- Live App: [connecthub-hub-2026.web.app](https://connecthub-hub-2026.web.app)
+- Repository: [github.com/M-3la2/Connect-Hub](https://github.com/M-3la2/Connect-Hub)
